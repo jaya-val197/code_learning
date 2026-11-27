@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Serve the repository until application-specific tooling is added.
-exec python3 -m http.server "$PORT" --bind 0.0.0.0
+exec pnpm exec vite --port "$PORT" --host 0.0.0.0

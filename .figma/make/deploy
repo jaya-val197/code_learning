@@ -1,20 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-build_dir=".figma/make/dist"
-mkdir -p "$build_dir"
-printf '%s\n' \
-  '<!doctype html>' \
-  '<html lang="en">' \
-  '<meta charset="utf-8">' \
-  '<meta name="viewport" content="width=device-width, initial-scale=1">' \
-  '<title>Figma Make setup</title>' \
-  '<p>Figma Make setup is ready. Add application files to replace this page.</p>' \
-  > "$build_dir/index.html"
+pnpm run build
 
-[[ -d "$build_dir" ]] || {
-  echo "Expected build output at $build_dir" >&2
+[[ -d "dist" ]] || {
+  echo "Expected build output at dist" >&2
   exit 1
 }
 
-figma make deploy --build-dir "$build_dir"
+figma make deploy --build-dir "dist"
